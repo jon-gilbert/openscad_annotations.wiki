@@ -11,20 +11,22 @@ To use, add the following lines to the beginning of your file:
 ## File Contents
 
 1. [Section: Annotate Modules](#section-annotate-modules)
-    - [`label()`](#module-label)
-    - [`desc()`](#module-desc)
-    - [`partno()`](#module-partno)
+    - [`label()`](#module-label) – Apply a label annotation to a hierarchy of children modules
+    - [`desc()`](#module-desc) – Apply a description annotation to a hierarchy of children modules
+    - [`partno()`](#module-partno) – Apply a part-number annotation to a hierarchy of children modules
     - [`partno_attach()`](#module-partno_attach) – attachable-aware partno() module
-    - [`spec()`](#module-spec)
-    - [`obj()`](#module-obj)
-    - [`annotate()`](#module-annotate)
-    - [`anno_ok_to_annotate()`](#function-anno_ok_to_annotate)
+    - [`spec()`](#module-spec) – Apply a specification annotation to a hierarchy of children modules
+    - [`obj()`](#module-obj) – Apply an Object annotation to a hierarchy of children modules
+    - [`annotate()`](#module-annotate) – Annotate a shape or model within scene
+    - [`anno_ok_to_annotate()`](#function-anno_ok_to_annotate) – Determine if annotation should be done
 
 
 ## Section: Annotate Modules
 
 
 ### Module: label()
+
+**Synopsis:** Apply a label annotation to a hierarchy of children modules
 
 **Usage:** 
 
@@ -104,6 +106,8 @@ for subsequent children.
 
 ### Module: desc()
 
+**Synopsis:** Apply a description annotation to a hierarchy of children modules
+
 **Usage:** 
 
 - desc(name) [CHILDREN];
@@ -176,6 +180,8 @@ for subsequent children.
 ---
 
 ### Module: partno()
+
+**Synopsis:** Apply a part-number annotation to a hierarchy of children modules
 
 **Usage:** 
 
@@ -469,6 +475,8 @@ parent and child, clarifying placement and relation.
 
 ### Module: spec()
 
+**Synopsis:** Apply a specification annotation to a hierarchy of children modules
+
 **Usage:** 
 
 - spec(list) [CHILDREN];
@@ -524,6 +532,8 @@ subsequent children.
 
 ### Module: obj()
 
+**Synopsis:** Apply an Object annotation to a hierarchy of children modules
+
 **Usage:** 
 
 - obj(object) [CHILDREN];
@@ -554,6 +564,8 @@ for subsequent children.
 ---
 
 ### Module: annotate()
+
+**Synopsis:** Annotate a shape or model within scene
 
 **Usage:** 
 
@@ -682,30 +694,11 @@ rotated after it and the annotation is rendered: avoid doing that.
 
 <br clear="all" /><br/>
 
-**Example 6:** As the parent orientation changes, so does the positioning of the parent. `annotate()` will reposition and reorient its flyout text to remain consitently oriented towards `FWD`:
-
-<img align="left" alt="annotate() Example 6" src="images/annotate/annotate_6.png" width="320" height="240">
-
-<br clear="all" />
-
-    include <openscad_annotations/annotate.scad>
-    MECH_NUMBER = "EX";
-    xdistribute(spacing=60) {
-       ydistribute(spacing=60) {
-          label("A") cyl(d=30, h=30, orient=UP)   annotate("bcdef");
-          label("A") cyl(d=30, h=30, orient=DOWN) annotate("bcdef");
-          label("A") cyl(d=30, h=30, orient=LEFT) annotate("bcdef");
-       }
-       ydistribute(spacing=40) {
-          label("A") cyl(d=30, h=30, orient=RIGHT) annotate("bcdef");
-          label("A") cyl(d=30, h=30, orient=FWD)   annotate("bcdef");
-          label("A") cyl(d=30, h=30, orient=BACK)  annotate("bcdef");
-       }
-    }
-
 ---
 
 ### Function: anno\_ok\_to\_annotate()
+
+**Synopsis:** Determine if annotation should be done
 
 **Usage:** 
 
