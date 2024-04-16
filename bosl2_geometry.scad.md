@@ -82,7 +82,7 @@ argument, is shown as a dashed stroke.
 <img align="left" alt="parent\_geom\_debug\_axis() Example 1" src="images/bosl2_geometry/parent_geom_debug_axis.png" width="320" height="240">
 
     include <openscad_annotations/bosl2_geometry.scad>
-    cyl(d1=30, d2=13, h=30, orient=FWD+UP)
+    cyl(d1=30, d2=13, h=30, orient=LEFT+UP)
         #parent_geom_debug_axis();
 
 <br clear="all" /><br/>
@@ -138,7 +138,7 @@ displayed beneath the anchor's name.
         }
     }
     // now, invoke the plate, and debug its named anchors. For fun, spin the plate a bit:
-    plate(spin=20)
+    plate()
         #parent_geom_debug_anchors();
 
 ---

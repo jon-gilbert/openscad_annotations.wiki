@@ -52,7 +52,7 @@ In some cases, the meaning of the argument changes based on the `type` of mechan
 the `limit` argument when `type` is `rotational` or `oscillatory` is degrees of rotation, but when `type` is
 a `lateral` or `reciprocal`, `limit` is a measurement of linear distance traveled.
 
-A particularly noteworth example of dual-use arguments is `direction`: both the meaning, and the allowable defaults, change
+A particularly noteworthy example of dual-use arguments is `direction`: both the meaning, and the allowable defaults, change
 based on the mechanical type `type`. When `type` is `rotational` or `oscillatory`, `direction` may be a list containing
 `cw`, or `ccw`, or both (eg, `["cw"]`, `["ccw"]`, or `["cw", "ccw"]`); when `type` is `lateral` or `reciprocal`,
 `direction` may be a list containing one or two vectors (eg, `[UP]`, `[RIGHT+FWD, LEFT+BACK]`).
