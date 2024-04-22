@@ -29,7 +29,7 @@ Parts remain oriented as they are originally modeled and attached, but for clari
 
 `partno_attach()` already honors OpenSCAD's `$t` time variable, so animating the expansion of a collection of parts needs no extra OpenSCAD code: pull up the Animation tab in OpenSCAD and set the FPS and Steps like normal, and OpenSCAD will produce frames of the distinct parts collapsing in on themselves. 
 
-![attach_partno_1](images/Examples/attach_partno_animate_1.png)
+![attach_partno_1](images/Examples/attach_partno_animate_1.gif)
 
 If you just want to animate your model *without* part expansion, set `EXPAND_PARTS` to `false` (or, just remove the variable declaration). 
 
