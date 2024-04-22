@@ -18,12 +18,13 @@ On its own, the entire in-scene model looks like this:
 
 When an `EXPAND_PARTNO` variable is inserted and set to `true`, the individual parts will be expanded outwards from each other:
 ```openscad
-include <openscad_annotations/annotate.scad>
+// Insert this anywhere within the above partno_attach() script:
 EXPAND_PARTS = true; 
-// remainder of the example is as above
 ```
 ![partno_attach_2](images/Examples/partno_attach_2.png)
 Parts remain oriented as they are originally modeled and attached, but for clarity they are displaced from each other some distance. Each distinct part in the model has a leader line indicating how it fits within the rest of the model. 
+
+The leader lines are only shown when previewing the model. The primary goal of `partno()` expansion is to produce a model with distinct parts in a quick hierarchy, with an easy way to separate distinct parts in that model, for either clarity or part printing or whatever. The leader lines make it really easy to see how parts fit together, but they're illustrative and not a part of the model per se. So, when fully rendering the model (as with F6), the leaders aren't produced. 
 
 ### Animating models with `partno_attach()`
 
