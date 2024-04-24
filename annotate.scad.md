@@ -18,7 +18,6 @@ To use, add the following lines to the beginning of your file:
     - [`spec()`](#module-spec) – Apply a specification annotation to a hierarchy of children modules
     - [`obj()`](#module-obj) – Apply an Object annotation to a hierarchy of children modules
     - [`annotate()`](#module-annotate) – Annotate a shape or model within scene
-    - [`anno_ok_to_annotate()`](#function-anno_ok_to_annotate) – Determine if annotation should be done
 
 
 ## Section: Annotate Modules
@@ -437,9 +436,43 @@ parent and child, clarifying placement and relation.
 
 - leader lines between children, parents are drawn with a cylinder, itself attached to the anchor point. I'd much rather that be a dashed stroke.
 
-**Example 1:** a simple `partno_attach()` relation, with `EXPAND_PARTS` set as `false` (which is the default):
+**Example 1:** `partno()`'s Example 2, above, but with using `partno_attach()`: a hirearchical part-number use, showing inheritance of the part-numbers within a tree:
 
 <img align="left" alt="partno\_attach() Example 1" src="images/annotate/partno_attach.png" width="320" height="240">
+
+    include <openscad_annotations/annotate.scad>
+    MECH_NUMBER = "EX";
+    partno(30)
+      cuboid(30) {
+        annotate(show=["partno"]);
+        partno_attach(TOP, BOTTOM, partno=16)
+          cuboid(16) {
+            annotate(show=["partno"]);
+            partno_attach(TOP, BOTTOM, partno=5)
+              cuboid(5)
+                 annotate(show=["partno"]);
+          }
+      }
+
+<br clear="all" /><br/>
+
+**Example 2:** `partno()`'s Example 6, above, but with `partno_attach()`: using `$idx` as a value doesn't work with `partno_attach()` (because at the time of invocation, `$idx` isn't set correctly), but you *can* use the literal string `"idx"` as a value, and `partno_attach()` will do the right thing. This works in a distributor, and also when specifying multiple attachable anchor points in a single attach call:
+
+<img align="left" alt="partno\_attach() Example 2" src="images/annotate/partno_attach_2.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <openscad_annotations/annotate.scad>
+    MECH_NUMBER = "EX";
+    partno(1)
+      cuboid(30)
+        partno_attach([TOP,BOTTOM,LEFT,RIGHT,FWD,BACK], BOTTOM, partno="idx")
+          sphere(r=3)
+            annotate(show=["partno"], anchor=TOP, leader_len=3);
+
+**Example 3:** a simple `partno_attach()` relation, with `EXPAND_PARTS` set as `false` (which is the default):
+
+<img align="left" alt="partno\_attach() Example 3" src="images/annotate/partno_attach_3.png" width="320" height="240">
 
     include <openscad_annotations/annotate.scad>
     MECH_NUMBER = "EX";
@@ -454,9 +487,9 @@ parent and child, clarifying placement and relation.
 
 <br clear="all" /><br/>
 
-**Example 2:** the same `partno_attach()` relation, with expansion enabled:
+**Example 4:** the same `partno_attach()` relation, with expansion enabled:
 
-<img align="left" alt="partno\_attach() Example 2" src="images/annotate/partno_attach_2.png" width="320" height="240">
+<img align="left" alt="partno\_attach() Example 4" src="images/annotate/partno_attach_4.png" width="320" height="240">
 
     include <openscad_annotations/annotate.scad>
     MECH_NUMBER = "EX";
@@ -691,59 +724,6 @@ rotated after it and the annotation is rendered: avoid doing that.
     label("A")
       cuboid(10)
         annotate(show=["partno"]);
-
-<br clear="all" /><br/>
-
----
-
-### Function: anno\_ok\_to\_annotate()
-
-**Synopsis:** Determine if annotation should be done
-
-**Usage:** 
-
-- bool = anno_ok_to_annotate();
-
-**Description:** 
-
-Simplification of whether or not to produce model annotations, flyouts, or measurements.
-Examines the setting of `$preview`, `PREVIEW_ANNOTATIONS`, & `RENDER_ANNOTATIONS`,
-and returns either `true` (meaning an annotation should be modeled) or `false`
-(meaning an annotation should not be modeled).
-
-The selection of annotation behavior can be adjusted or overridden by individual SCAD models by
-changing `PREVIEW_ANNOTATIONS` from `true` to `false`, indicating that
-annotations should be not included during preview modes. This behavior is normally set to
-`true`, and annotations are normally modeled and displayed in preview mode.
-
-This behavior can also be adjusted with the `RENDER_ANNOTATIONS` boolean,
-where setting it to `true` will cause annotations to be fully rendered and
-exported as STL or OBJ, or what-have-you; this is not the normal behavior.
-
-
-The `PREVIEW_ANNOTATIONS` and `RENDER_ANNOTATIONS` variables exist
-to change this behavior from the command-line. You can set these to
-`true` or `false`, depending on what you need, and OpenSCAD will
-use them in conjuction with `anno_ok_to_annotate()` when
-deciding if the block under the `if` should be produced.
-
-**Example 1:** very basic usage of "should this block of modeling be executed?"
-
-    include <openscad_annotations/annotate.scad>
-    MECH_NUMBER = "EX";
-    if (anno_ok_to_annotate()) {
-      // this block will be modeled, if
-      // if anno_ok_to_annotate() returned true
-    }
-
-<br clear="all" /><br/>
-
-**Example 2:** 
-
-    include <openscad_annotations/annotate.scad>
-    MECH_NUMBER = "EX";
-    $ openscad -D"RENDER_ANNOTATIONS=true"
-    // rendering these models will include annotations
 
 <br clear="all" /><br/>
 
