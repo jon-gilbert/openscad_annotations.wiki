@@ -51,14 +51,16 @@ tube(id=4, od=8, h=5)
                         cyl(d=4, h=10, anchor=BOTTOM);
 ```
 On its own, the entire in-scene model looks like this:
-![partno_attach_1](images/Examples/partno_attach_1.png)
+
+![partno_attach_1](images/Examples/partno_attach_1_s.png)
 
 When an `EXPAND_PARTNO` variable is inserted and set to `true`, the individual parts will be expanded outwards from each other:
 ```openscad
 // Insert this anywhere within the above partno_attach() script:
 EXPAND_PARTS = true; 
 ```
-![partno_attach_2](images/Examples/partno_attach_2.png)
+![partno_attach_2](images/Examples/partno_attach_2_s.png)
+
 Parts remain oriented as they are originally modeled and attached, but for clarity they are displaced from each other some distance. Each distinct part in the model has a leader line indicating how it fits within the rest of the model. 
 
 The leader lines are only shown when previewing the model. The primary goal of `partno()` expansion is to produce a model with distinct parts in a quick hierarchy, with an easy way to separate distinct parts in that model, for either clarity or part printing or whatever. The leader lines make it really easy to see how parts fit together, but they're illustrative and not a part of the model per se. So, when fully rendering the model (as with F6), the leaders aren't produced. 
