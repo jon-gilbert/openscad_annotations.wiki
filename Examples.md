@@ -71,5 +71,5 @@ The leader lines are only shown when previewing the model. The primary goal of `
 
 ![partno_attach_animate_1](images/Examples/partno_attach_animate_1.gif)
 
-If you just want to animate your model *without* part expansion, set `EXPAND_PARTS` to `false` (or, just remove the variable declaration). 
+If you want to animate your model *without* part expansion (say, you've already got some animation in play showing two gears meshing with each other or some such), just set `EXPAND_PARTS` back to `false` (or, simply remove the variable declaration). 
 
