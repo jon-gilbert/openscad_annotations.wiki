@@ -1,5 +1,42 @@
 A short collection of examples.
 
+## Expanding parts with `partno()`
+
+`partno()` exists to label discrete parts within a model built hierarchically, providing textual label context to individual elements within the model, like a flyout saying "hey, this thing here is part number one, and this thing over here is part number two. Yeehaw!". Here's about what that looks like: a baseplate, part-number `1`, has two donut-looking shapes, parts `1-0` and `1-1`, sitting within shallow pockets. 
+
+```openscad
+include <openscad_annotations/annotate.scad>
+diff()
+    partno(1)
+        cuboid([60, 20, 3], anchor=TOP, rounding=0.1) {
+            up(0.51)
+                xcopies(spacing=30)
+                    tag("remove")
+                        cyl(d=18.05, h=2, anchor=CENTER, rounding2=-0.5);
+            up(2)
+                xcopies(spacing=30)
+                    partno($idx)
+                        cyl(d=18, h=4, rounding=2)
+                            attach(CENTER)
+                                tag("remove")
+                                    cyl(d=5, h=4.1, rounding2=-1);
+        }
+```
+![partno-0](images/Examples/partno-0.png)
+![partno-1](images/Examples/partno-1.png)
+
+As a by-product, `partno()` can expand your model into a cloud of pieces, letting you examine parts that might be obscured normally, and making them easier to print.  Expansion produces a model with distinct parts separated from each other, for either clarity or part printing or whatever, without significant changes to the OpenSCAD source itself. Adding a single boolean variable, `EXPAND_PARTS`, anywhere within the source *or* as a `-D` command-line argument will take effect within `partno()`, and the parts will be placed at positions elsewhere to their placement in the original model. 
+
+```openscad
+EXPAND_PARTS = true;
+// remainder of the above script unchanged
+```
+![partno-2](images/Examples/partno-2.png)
+
+This gives the viewer the opportunity to visually examine all sides of the shapes within scene; for example, it's far easier to look at the underside of the donut-looking shapes to notice that they have no internal rounding in the cutaway, something that is difficult to see in their original position situated onto the baseplate. 
+
+![partno-3](images/Examples/partno-3.png)
+
 ## Expanding parts with `partno_attach()`
 We start with a model with four simple but distinct parts: a collar or slot (made of the first `tube()` call); a rod that has a fastener mounted to its top; and two rods that fit into that fastener. 
 ```openscad
