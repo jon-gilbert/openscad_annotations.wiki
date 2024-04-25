@@ -10,18 +10,26 @@ To use, add the following lines to the beginning of your file:
 
 ## File Contents
 
-1. [Section: Annotate Modules](#section-annotate-modules)
+1. [Section: Modules that Apply Annotations to Models](#section-modules-that-apply-annotations-to-models)
     - [`label()`](#module-label) – Apply a label annotation to a hierarchy of children modules
     - [`desc()`](#module-desc) – Apply a description annotation to a hierarchy of children modules
     - [`partno()`](#module-partno) – Apply a part-number annotation to a hierarchy of children modules
     - [`partno_attach()`](#module-partno_attach) – attachable-aware partno() module
     - [`spec()`](#module-spec) – Apply a specification annotation to a hierarchy of children modules
     - [`obj()`](#module-obj) – Apply an Object annotation to a hierarchy of children modules
+
+2. [Section: Annotating Modules](#section-annotating-modules)
     - [`annotate()`](#module-annotate) – Annotate a shape or model within scene
 
 
-## Section: Annotate Modules
+## Section: Modules that Apply Annotations to Models
 
+Labeling and describing shapes and models with Annotations happens in two steps. The first step applies the annotation,
+be it a simple label ("tab-A"), a descriptive block of text ("fits into slot B"), a part-number ("A-001-X"), or
+whatever; the second step produces the in-scene textual elements applied to the shape, the actual act of annotation.
+
+The modules in this section do the first step: they apply the notes and annotation to child shapes and models, to be
+rendered into an annotation in the next step.
 
 ### Module: label()
 
@@ -595,6 +603,16 @@ for subsequent children.
 - obj() documentation is lacking, only because I don't feel like providing a mythical Object handler. 507common has the best examples, it'll be clearer in that repo.
 
 ---
+
+## Section: Annotating Modules
+
+Labeling and describing shapes and models with Annotations happens in two steps. The first step applies the annotation;
+the second step produces the in-scene textual elements applied to the shape, the actual act of annotation, where the
+various labels and tags are assembled into a flyout that provides context to the viewer as to what exactly they're
+looking at.
+
+The modules in this section do the second step: they pull together the locally-scoped variables, create a text block with
+all the relevant and selected annotations, and drop it in-scene with a flyout attached to the shape or model.
 
 ### Module: annotate()
 
