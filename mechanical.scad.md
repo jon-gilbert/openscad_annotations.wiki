@@ -89,7 +89,8 @@ Argument defaults are informed from the Mech defaults listed above.
 `visual_placements`  | When annotating in a visual scene, position annotations at this list of attachment points. Default: `[RIGHT]` *(as in, a list with a single element of `RIGHT` within it)*
 `visual_thickness`   | When annotating in a visual scene, set the annotations to this thickness. Default: `2`
 `visual_spin`        | When annotating in a visual scene, rotate the annotation around `pivot_radius` by this number of degrees. Default: `undef` (for no rotatation)
-`visual_limit`       | When annotating in a visual scene, apply this limit value without changing the `limit` attribute. Default: undef
+`visual_limit`       | When annotating in a visual scene, apply this limit value without changing the `limit` attribute. Default: `undef`
+`visual_dashed`      | When annotating in a visual scene, if set to `true`, the annotation will be shown as a dashed line. Default: `false`
 `clear`              | If set to `true`, will clear the current Mech assignment in the hirearchy, and ignore all other arguments in the call to `mech()`. Default: `false`
 
 
@@ -196,6 +197,7 @@ set `RENDER_ANNOTATIONS` to `true` somewhere within your .scad file.
 `visual_thickness`   | If specified, this value will be used in place of the Mech object's `visual_thickness` attribute. Default: `undef`
 `visual_spin`        | If specified, this value will be used in place of the Mech object's `visual_spin` attribute. Default: `undef`
 `visual_limit`       | If specified, this value will be used in place of the Mech object's `visual_limit` attribute. Default: `undef`
+`visual_dashed`      | If set to `true`, the mechanical annotation will be a dashed line instead of a solid line. Default: `false`
 
 
 It is an error to call `mechanical()` without first instantiating a Mech object (as with `mech()`).
@@ -214,13 +216,23 @@ It is an error to call `mechanical()` as a child of a module that doesn't provid
     mech("lateral", direction=UP)
         cuboid([10, 10, 50])
             mechanical();
-    
 
 <br clear="all" /><br/>
 
-**Example 2:** Basic lateral movement annotation: describes a bar that is meant to move down:
+**Example 2:** Same basic lateral movement annotation, but the annotation is dashed:
 
 <img align="left" alt="mechanical() Example 2" src="images/mechanical/mechanical_2.png" width="320" height="240">
+
+    include <openscad_annotations/mechanical.scad>
+    mech("lateral", direction=UP)
+        cuboid([10, 10, 50])
+            mechanical(visual_dashed=true);
+
+<br clear="all" /><br/>
+
+**Example 3:** Basic lateral movement annotation: describes a bar that is meant to move down:
+
+<img align="left" alt="mechanical() Example 3" src="images/mechanical/mechanical_3.png" width="320" height="240">
 
     include <openscad_annotations/mechanical.scad>
     mech("lateral", direction=DOWN)
@@ -230,9 +242,9 @@ It is an error to call `mechanical()` as a child of a module that doesn't provid
 
 <br clear="all" /><br/>
 
-**Example 3:** Lateral movement for a bar oriented to the left. Reorientation of the object doesn't change the mechanical movement of the object: the motion is still "up", even when the orientaiton of the object is to the left:
+**Example 4:** Lateral movement for a bar oriented to the left. Reorientation of the object doesn't change the mechanical movement of the object: the motion is still "up", even when the orientaiton of the object is to the left:
 
-<img align="left" alt="mechanical() Example 3" src="images/mechanical/mechanical_3.png" width="320" height="240">
+<img align="left" alt="mechanical() Example 4" src="images/mechanical/mechanical_4.png" width="320" height="240">
 
     include <openscad_annotations/mechanical.scad>
     mech("lateral", direction=UP)
@@ -242,9 +254,9 @@ It is an error to call `mechanical()` as a child of a module that doesn't provid
 
 <br clear="all" /><br/>
 
-**Example 4:** Lateral movement for a bar oriented up, but that moves to the right: specifying an axis other than that of the geometry changes the movement. This is the opposite of the previous example: the orientation remains "up", but the movement is to the right. If you were to reorient the object to the right, the motion would appear in this scene to move down:
+**Example 5:** Lateral movement for a bar oriented up, but that moves to the right: specifying an axis other than that of the geometry changes the movement. This is the opposite of the previous example: the orientation remains "up", but the movement is to the right. If you were to reorient the object to the right, the motion would appear in this scene to move down:
 
-<img align="left" alt="mechanical() Example 4" src="images/mechanical/mechanical_4.png" width="320" height="240">
+<img align="left" alt="mechanical() Example 5" src="images/mechanical/mechanical_5.png" width="320" height="240">
 
     include <openscad_annotations/mechanical.scad>
     mech("lateral", axis=RIGHT, direction=UP)
@@ -253,9 +265,9 @@ It is an error to call `mechanical()` as a child of a module that doesn't provid
 
 <br clear="all" /><br/>
 
-**Example 5:** Lateral movement for a bar, but that moves to back and to the left:
+**Example 6:** Lateral movement for a bar, but that moves to back and to the left:
 
-<img align="left" alt="mechanical() Example 5" src="images/mechanical/mechanical_5.png" width="320" height="240">
+<img align="left" alt="mechanical() Example 6" src="images/mechanical/mechanical_6.png" width="320" height="240">
 
     include <openscad_annotations/mechanical.scad>
     mech("lateral", axis=BACK+RIGHT, direction=UP)
@@ -265,9 +277,9 @@ It is an error to call `mechanical()` as a child of a module that doesn't provid
 
 <br clear="all" /><br/>
 
-**Example 6:** Basic reciprocal movement annotation: describes a bar that is meant to move upwards:
+**Example 7:** Basic reciprocal movement annotation: describes a bar that is meant to move upwards:
 
-<img align="left" alt="mechanical() Example 6" src="images/mechanical/mechanical_6.png" width="320" height="240">
+<img align="left" alt="mechanical() Example 7" src="images/mechanical/mechanical_7.png" width="320" height="240">
 
     include <openscad_annotations/mechanical.scad>
     mech("reciprocal", direction=[UP, DOWN])
@@ -277,9 +289,9 @@ It is an error to call `mechanical()` as a child of a module that doesn't provid
 
 <br clear="all" /><br/>
 
-**Example 7:** Reciprical movement for a bar oriented to the left. Note that the `direction` argument is not given: reciprocal movements default to `[UP, DOWN]` as a direction.
+**Example 8:** Reciprical movement for a bar oriented to the left. Note that the `direction` argument is not given: reciprocal movements default to `[UP, DOWN]` as a direction.
 
-<img align="left" alt="mechanical() Example 7" src="images/mechanical/mechanical_7.png" width="320" height="240">
+<img align="left" alt="mechanical() Example 8" src="images/mechanical/mechanical_8.png" width="320" height="240">
 
     include <openscad_annotations/mechanical.scad>
     mech("reciprocal")
@@ -289,9 +301,9 @@ It is an error to call `mechanical()` as a child of a module that doesn't provid
 
 <br clear="all" /><br/>
 
-**Example 8:** Reciprical movement for a bar oriented up, but that moves to the right: specifying an axis other than that of the geometry changes the movement:
+**Example 9:** Reciprical movement for a bar oriented up, but that moves to the right: specifying an axis other than that of the geometry changes the movement:
 
-<img align="left" alt="mechanical() Example 8" src="images/mechanical/mechanical_8.png" width="320" height="240">
+<img align="left" alt="mechanical() Example 9" src="images/mechanical/mechanical_9.png" width="320" height="240">
 
     include <openscad_annotations/mechanical.scad>
     mech("reciprocal", axis=RIGHT)
@@ -301,9 +313,9 @@ It is an error to call `mechanical()` as a child of a module that doesn't provid
 
 <br clear="all" /><br/>
 
-**Example 9:** Reciprical movement for a bar, but that moves to back and to the left:
+**Example 10:** Reciprical movement for a bar, but that moves to back and to the left:
 
-<img align="left" alt="mechanical() Example 9" src="images/mechanical/mechanical_9.png" width="320" height="240">
+<img align="left" alt="mechanical() Example 10" src="images/mechanical/mechanical_10.png" width="320" height="240">
 
     include <openscad_annotations/mechanical.scad>
     mech("reciprocal", axis=BACK+RIGHT)
@@ -313,9 +325,9 @@ It is an error to call `mechanical()` as a child of a module that doesn't provid
 
 <br clear="all" /><br/>
 
-**Example 10:** Basic rotation: describes a rod that may freely spin on its axis:
+**Example 11:** Basic rotation: describes a rod that may freely spin on its axis:
 
-<img align="left" alt="mechanical() Example 10" src="images/mechanical/mechanical_10.png" width="320" height="240">
+<img align="left" alt="mechanical() Example 11" src="images/mechanical/mechanical_11.png" width="320" height="240">
 
     include <openscad_annotations/mechanical.scad>
     mech("rotational")
@@ -325,9 +337,9 @@ It is an error to call `mechanical()` as a child of a module that doesn't provid
 
 <br clear="all" /><br/>
 
-**Example 11:** Limited rotation: a rod that can only rotate 180 degrees around:
+**Example 12:** Limited rotation: a rod that can only rotate 180 degrees around:
 
-<img align="left" alt="mechanical() Example 11" src="images/mechanical/mechanical_11.png" width="320" height="240">
+<img align="left" alt="mechanical() Example 12" src="images/mechanical/mechanical_12.png" width="320" height="240">
 
     include <openscad_annotations/mechanical.scad>
     mech("rotational", limit=180)
@@ -337,9 +349,9 @@ It is an error to call `mechanical()` as a child of a module that doesn't provid
 
 <br clear="all" /><br/>
 
-**Example 12:** Rotation annotated at multiple positions:
+**Example 13:** Rotation annotated at multiple positions:
 
-<img align="left" alt="mechanical() Example 12" src="images/mechanical/mechanical_12.png" width="320" height="240">
+<img align="left" alt="mechanical() Example 13" src="images/mechanical/mechanical_13.png" width="320" height="240">
 
     include <openscad_annotations/mechanical.scad>
     mech("rotational")
@@ -349,9 +361,9 @@ It is an error to call `mechanical()` as a child of a module that doesn't provid
 
 <br clear="all" /><br/>
 
-**Example 13:** Limited rotation and direction annotated: this cylinder may only rotation 270 degrees, and only counter-clockwise:
+**Example 14:** Limited rotation and direction annotated: this cylinder may only rotation 270 degrees, and only counter-clockwise:
 
-<img align="left" alt="mechanical() Example 13" src="images/mechanical/mechanical_13.png" width="320" height="240">
+<img align="left" alt="mechanical() Example 14" src="images/mechanical/mechanical_14.png" width="320" height="240">
 
     include <openscad_annotations/mechanical.scad>
     mech("rotational", limit=270, direction="ccw")
@@ -361,9 +373,9 @@ It is an error to call `mechanical()` as a child of a module that doesn't provid
 
 <br clear="all" /><br/>
 
-**Example 14:** Placing a rotational annotation within a torus: setting a negative `visual_offset` contracts the annotation arrow to appear within the torus:
+**Example 15:** Placing a rotational annotation within a torus: setting a negative `visual_offset` contracts the annotation arrow to appear within the torus:
 
-<img align="left" alt="mechanical() Example 14" src="images/mechanical/mechanical_14.png" width="320" height="240">
+<img align="left" alt="mechanical() Example 15" src="images/mechanical/mechanical_15.png" width="320" height="240">
 
     include <openscad_annotations/mechanical.scad>
     mech("rotational", limit=270)
@@ -372,9 +384,9 @@ It is an error to call `mechanical()` as a child of a module that doesn't provid
 
 <br clear="all" /><br/>
 
-**Example 15:** Basic oscillatory movement with a limit of 300-degrees of movement. Note that the placement of where the arrows are placed may not be where you want them:
+**Example 16:** Basic oscillatory movement with a limit of 300-degrees of movement. Note that the placement of where the arrows are placed may not be where you want them:
 
-<img align="left" alt="mechanical() Example 15" src="images/mechanical/mechanical_15.png" width="320" height="240">
+<img align="left" alt="mechanical() Example 16" src="images/mechanical/mechanical_16.png" width="320" height="240">
 
     include <openscad_annotations/mechanical.scad>
     mech("oscillatory", limit=300)
@@ -383,9 +395,9 @@ It is an error to call `mechanical()` as a child of a module that doesn't provid
 
 <br clear="all" /><br/>
 
-**Example 16:** Basic oscillatory movement with a 300-degree limit as above, but using the `visual_spin` argument the annotation can be rotated to present the center of the annotation towards FWD. (This is similar in practice to using `zrot()` or the `spin` argument to `attachable()`.)
+**Example 17:** Basic oscillatory movement with a 300-degree limit as above, but using the `visual_spin` argument the annotation can be rotated to present the center of the annotation towards FWD. (This is similar in practice to using `zrot()` or the `spin` argument to `attachable()`.)
 
-<img align="left" alt="mechanical() Example 16" src="images/mechanical/mechanical_16.png" width="320" height="240">
+<img align="left" alt="mechanical() Example 17" src="images/mechanical/mechanical_17.png" width="320" height="240">
 
     include <openscad_annotations/mechanical.scad>
     mech(type="oscillatory", limit=300)
@@ -395,9 +407,9 @@ It is an error to call `mechanical()` as a child of a module that doesn't provid
 
 <br clear="all" /><br/>
 
-**Example 17:** Oscillational movement of a cobbled-together swinging pendulum. The oscillatory movement belongs to the pivoting "axle" at the top, since there's no overall attachable geometry for the whole shape. To do this in a way that makes sense, `pivot_radius` needs to be defined and set to the full length of the pendulum (in this case, the length of the stroke plus half the diameter less the overlap), and to clarify to where the movement is shown, `visual_spin` twists the annotation so that it's presented at the bottom:
+**Example 18:** Oscillational movement of a cobbled-together swinging pendulum. The oscillatory movement belongs to the pivoting "axle" at the top, since there's no overall attachable geometry for the whole shape. To do this in a way that makes sense, `pivot_radius` needs to be defined and set to the full length of the pendulum (in this case, the length of the stroke plus half the diameter less the overlap), and to clarify to where the movement is shown, `visual_spin` twists the annotation so that it's presented at the bottom:
 
-<img align="left" alt="mechanical() Example 17" src="images/mechanical/mechanical_17.png" width="320" height="240">
+<img align="left" alt="mechanical() Example 18" src="images/mechanical/mechanical_18.png" width="320" height="240">
 
     include <openscad_annotations/mechanical.scad>
     mech("oscillatory", limit=120, pivot_radius=22)
